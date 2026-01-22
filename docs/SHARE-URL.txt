@@ -1,0 +1,47 @@
+🚀 COMPARTILHAR SEU SITE COM AMIGOS FORA DA WIFI
+═══════════════════════════════════════════════
+
+Seu amigo pode acessar seu servidor compartilhando a porta via:
+
+OPÇÃO 1: USAR SEU IP PÚBLICO (mais fácil agora)
+───────────────────────────────────────────────
+
+1. Descubra seu IP PÚBLICO em: https://www.meuip.com.br
+
+2. Configure Port Forwarding no seu roteador:
+   - Acesse: http://192.168.1.1 (ou seu IP do roteador)
+   - Procure por "Port Forwarding"
+   - Redirecione a porta 5000 para seu IP local (192.168.1.237)
+   
+3. Compartilhe o link:
+   LOJA: http://SEU_IP_PUBLICO:5000/frontend/index.html
+   ADMIN: http://SEU_IP_PUBLICO:5000/frontend/admin.html
+
+═══════════════════════════════════════════════
+
+OPÇÃO 2: USAR SERVEO (URL pública instantânea - RECOMENDO)
+──────────────────────────────────────────────────────────
+
+No PowerShell, execute:
+
+  ssh -R 80:localhost:5000 serveo.net
+
+Pronto! Você recebe uma URL tipo:
+  https://randomname.serveo.net
+
+Compartilhe:
+  LOJA: https://randomname.serveo.net/frontend/index.html
+  ADMIN: https://randomname.serveo.net/frontend/admin.html
+
+═══════════════════════════════════════════════
+
+OPÇÃO 3: USAR EXPOSE (Outro alternativa)
+────────────────────────────────────────
+
+Download: https://expose.dev/download
+
+Depois execute e ele gera URL pública automaticamente
+
+═══════════════════════════════════════════════
+
+Qual opção prefere? 🤔

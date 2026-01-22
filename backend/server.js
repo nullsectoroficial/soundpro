@@ -21,9 +21,9 @@ app.use('/api/auth', require('./src/routes/auth'));
 app.use('/api/products', require('./src/routes/products'));
 app.use('/api/orders', require('./src/routes/orders'));
 
-// Rota de teste
+// Rota raiz - redireciona para a loja
 app.get('/', (req, res) => {
-  res.json({ message: 'API da Loja funcionando!' });
+  res.redirect('/frontend/index.html');
 });
 
 // Tratamento de erros 404
