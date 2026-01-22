@@ -1,0 +1,99 @@
+🎯 SOUNDPRO - GUIA RÁPIDO PARA ACESSAR
+
+═══════════════════════════════════════════════════════
+
+✅ PASSO 1: INSTALAR MONGODB (só faz uma vez)
+─────────────────────────────────────────────
+Clique 2x em: instalar-mongodb.bat
+
+═══════════════════════════════════════════════════════
+
+✅ PASSO 2: INICIAR SERVIDOR
+─────────────────────────────────────────────
+Clique 2x em: start.bat (ou instalar.bat)
+
+Aguarde aparecer:
+  "Servidor rodando na porta 5000"
+
+═══════════════════════════════════════════════════════
+
+✅ PASSO 3: ACESSAR A LOJA
+─────────────────────────────────────────────
+Abra no navegador:
+
+🛍️ LOJA PRINCIPAL:
+http://localhost:5000/frontend/index.html
+
+🔐 PAINEL ADMIN:
+http://localhost:5000/frontend/admin.html
+
+═══════════════════════════════════════════════════════
+
+📧 CREDENCIAIS PADRÃO
+─────────────────────────────────────────────
+
+Admin (Painel de Controle):
+  Email: admin@soundpro.com.br
+  Senha: Admin@123456
+
+Cliente (Apenas Loja):
+  Email: qualquer_email@example.com
+  Senha: qualquer_senha
+
+═══════════════════════════════════════════════════════
+
+🎯 COMO USAR
+─────────────────────────────────────────────
+
+1. Acesse: http://localhost:5000/frontend/admin.html
+
+2. Você verá uma tela de login do admin
+
+3. Coloque:
+   Email: admin@soundpro.com.br
+   Senha: Admin@123456
+
+4. Clique "Entrar"
+
+5. Pronto! Você está no painel admin! 🎉
+
+═══════════════════════════════════════════════════════
+
+⚙️ FUNCIONALIDADES
+─────────────────────────────────────────────
+
+Dashboard:
+  ✅ Ver estatísticas
+  ✅ Total de produtos
+  ✅ Pedidos do dia
+
+Produtos:
+  ✅ Adicionar novo produto
+  ✅ Editar produto
+  ✅ Deletar produto
+  ✅ Gerenciar estoque
+
+Pedidos:
+  ✅ Ver todos os pedidos
+  ✅ Atualizar status
+
+Usuários:
+  ✅ Listar usuários cadastrados
+
+═══════════════════════════════════════════════════════
+
+❌ PROBLEMA? TESTE ISSO:
+─────────────────────────────────────────────
+
+Se não conseguir acessar:
+
+1. Feche o navegador
+2. Feche o terminal (instalar.bat)
+3. Aguarde 2 segundos
+4. Clique novamente em start.bat
+5. Aguarde "Servidor rodando"
+6. Acesse admin.html
+
+═══════════════════════════════════════════════════════
+
+Sua loja está pronta! 🚀

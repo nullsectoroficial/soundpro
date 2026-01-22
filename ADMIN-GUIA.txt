@@ -1,0 +1,133 @@
+# 🎯 PAINEL ADMINISTRATIVO - SoundPro
+
+## ✅ Como Acessar o Admin
+
+### 1️⃣ **Certifique-se que o Docker está rodando**
+   - Abra **Docker Desktop** (ícone de baleia no Windows)
+   - Aguarde até que apareça "Docker is running"
+
+### 2️⃣ **Inicie a loja**
+   - Clique 2 vezes em **`instalar.bat`** (ou `restart.bat` se já estava rodando)
+   - Aguarde aparecer: `Servidor rodando na porta 5000`
+
+### 3️⃣ **Acesse a página principal**
+   - Abra: **http://localhost:5000/frontend/index.html**
+
+### 4️⃣ **Faça Login ou Registre-se**
+   - Use qualquer email/senha para criar uma conta
+   - Exemplo:
+     - Email: `admin@soundpro.com.br`
+     - Senha: `123456`
+
+### 5️⃣ **Acesse o Painel Admin**
+   - Após fazer login, abra: **http://localhost:5000/frontend/admin.html**
+   - OU clique no ícone de usuário (canto superior direito) e procure por um link para admin
+
+---
+
+## 📊 Funcionalidades do Admin
+
+### 🏠 Dashboard
+- Estatísticas gerais
+- Total de produtos
+- Pedidos do dia
+- Usuários cadastrados
+
+### 📦 Gerenciar Produtos
+- ✅ Adicionar novo produto
+- ✅ Editar produto existente
+- ✅ Deletar produto
+- ✅ Ver estoque
+- ✅ Definir preço e categoria
+
+### 🛒 Pedidos
+- Listar todos os pedidos
+- Ver status de cada pedido
+- Atualizar status (pending → shipped → delivered)
+
+### 👥 Usuários
+- Listar usuários cadastrados
+- Ver dados de cada usuário
+- Tipo de usuário (admin/cliente)
+
+### 📈 Relatórios
+- Vendas do mês
+- Produtos mais vendidos
+- Ticket médio
+- Faturamento
+
+---
+
+## 🔧 Problemas Comuns
+
+### ❌ "Não consigo acessar http://localhost:5000"
+**Solução:**
+1. Verifique se Docker Desktop está rodando
+2. Clique em `instalar.bat` ou `restart.bat`
+3. Aguarde alguns segundos para o MongoDB iniciar
+4. Tente novamente
+
+### ❌ "Painel Admin não carrega"
+**Solução:**
+1. Faça login primeiro na página principal
+2. Aguarde carregar completamente
+3. Abra `admin.html` em uma nova aba
+
+### ❌ "Não consigo adicionar produtos"
+**Solução:**
+1. Verifique se está autenticado
+2. Preencha TODOS os campos do formulário
+3. Clique em "Salvar"
+
+---
+
+## 🎨 Recursos do Painel
+
+- **Design Moderno**: Interface limpa e profissional
+- **Responsivo**: Funciona em desktop e tablets
+- **Rápido**: Carrega dados em tempo real
+- **Seguro**: Requer autenticação
+
+---
+
+## 💡 DICAS
+
+1. **Criar Produtos de Teste:**
+   - Nome: AirPods Pro 2ª Gen
+   - Preço: 2199.00
+   - Estoque: 15
+   - Categoria: AirPods Pro
+
+2. **Gerenciar Estoque:**
+   - Abra o admin
+   - Vá em "Produtos"
+   - Edite a quantidade em "Estoque"
+
+3. **Acompanhar Vendas:**
+   - Dashboard mostra estatísticas em tempo real
+   - Seção "Relatórios" tem histórico completo
+
+---
+
+## 📱 URLs Importantes
+
+| Página | URL |
+|--------|-----|
+| Frontend Principal | http://localhost:5000/frontend/index.html |
+| Painel Admin | http://localhost:5000/frontend/admin.html |
+| API Produtos | http://localhost:5000/api/products |
+| API Auth | http://localhost:5000/api/auth |
+
+---
+
+## 🚀 Próximas Melhorias
+
+- Sistema de pagamento integrado
+- Relatórios em PDF
+- Gráficos avançados
+- Sistema de backup automático
+- Notificações de pedidos
+
+---
+
+**Dúvidas? Contato: contato@soundpro.com.br** 📞

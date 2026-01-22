@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundPro Admin - Painel Administrativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* CONTAINER ESCONDIDO POR PADRÃO */
+        .dashboard-container {
+            display: none !important;
+        }
+
+        .dashboard-container.authenticated {
+            display: flex !important;
+        }
+
+        .dashboard-container {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        .sidebar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.8;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.2);
+            opacity: 1;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.3);
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info span {
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        /* DASHBOARD */
+        .dashboard-page {
+            display: none;
+        }
+
+        .dashboard-page.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            color: #2ecc71;
+        }
+
+        .stat-change.negative {
+            color: #e74c3c;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        /* TABELAS */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            text-align: left;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.low {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status.out {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* FORMS */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 800px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* BOTÕES */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* MODAIS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* LOGIN PAGE */
+        .login-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 80px;
+            }
+
+            .sidebar-brand span {
+                display: none;
+            }
+
+            .menu-item span {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 500;
+            }
+
+            .main-content {
+                margin-left: 80px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🔐 Painel Admin</h1>
+                <p>SoundPro - Gerenciamento de Loja</p>
+            </div>
+            <div id="loginMessage" class="message"></div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="adminEmail" placeholder="admin@soundpro.com.br" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="adminPassword" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                <p style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
+                    📝 Credencial padrão: admin@soundpro.com.br / Admin@123456
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-container" id="dashboardContainer">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>SoundPro Admin</span>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-item active" onclick="showPage('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" onclick="showPage('produtos')">
+                    <i class="fas fa-box"></i>
+                    <span>Produtos</span>
+                </div>
+                <div class="menu-item" onclick="showPage('pedidos')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Pedidos</span>
+                </div>
+                <div class="menu-item" onclick="showPage('usuarios')">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                </div>
+                <div class="menu-item" onclick="showPage('relatorios')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Relatórios</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle" style="font-size: 30px; color: #667eea;"></i>
+                        <span id="userEmail">Admin</span>
+                    </div>
+                    <button class="btn-logout" onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <!-- DASHBOARD PAGE -->
+                <div class="dashboard-page active" id="dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total de Vendas</h3>
+                            <div class="stat-value">R$ 12.500</div>
+                            <div class="stat-change">↑ 12% vs mês anterior</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total de Pedidos</h3>
+                            <div class="stat-value">48</div>
+                            <div class="stat-change">↑ 8% vs mês anterior</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Produtos em Estoque</h3>
+                            <div class="stat-value">156</div>
+                            <div class="stat-change negative">↓ 5 itens baixos</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Clientes Ativos</h3>
+                            <div class="stat-value">324</div>
+                            <div class="stat-change">↑ 15% vs mês anterior</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-line"></i> Vendas por Dia</h3>
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-pie"></i> Vendas por Categoria</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Pedidos Recentes</h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Produto</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrders">
+                                <tr>
+                                    <td>#PED001</td>
+                                    <td>João Silva</td>
+                                    <td>AirPods Pro 2ª Gen</td>
+                                    <td>R$ 1.899,00</td>
+                                    <td><span class="status active">Entregue</span></td>
+                                    <td>22/01/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>#PED002</td>
+                                    <td>Maria Santos</td>
+                                    <td>AirPods Max</td>
+                                    <td>R$ 3.499,00</td>
+                                    <td><span class="status active">Entregue</span></td>
+                                    <td>21/01/2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PRODUTOS PAGE -->
+                <div class="dashboard-page" id="produtos">
+                    <div style="margin-bottom: 20px;">
+                        <button class="btn btn-primary" onclick="openProductModal()">
+                            <i class="fas fa-plus"></i> Novo Produto
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Lista de Produtos</h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Categoria</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsList">
+                                <tr>
+                                    <td>AirPods Pro 2ª Gen</td>
+                                    <td>AirPods Pro</td>
+                                    <td>R$ 1.899,00</td>
+                                    <td>10</td>
+                                    <td><span class="status active">Em Estoque</span></td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-small" onclick="editProduct(1)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-small" onclick="deleteProduct(1)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>AirPods Max</td>
+                                    <td>AirPods Max</td>
+                                    <td>R$ 3.499,00</td>
+                                    <td>5</td>
+                                    <td><span class="status low">Estoque Baixo</span></td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-small" onclick="editProduct(2)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-small" onclick="deleteProduct(2)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PEDIDOS PAGE -->
+                <div class="dashboard-page" id="pedidos">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Todos os Pedidos</h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Valor Total</th>
+                                    <th>Status</th>
+                                    <th>Data</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersList">
+                                <tr>
+                                    <td>#PED001</td>
+                                    <td>João Silva</td>
+                                    <td>R$ 1.899,00</td>
+                                    <td><span class="status active">Entregue</span></td>
+                                    <td>22/01/2026</td>
+                                    <td><button class="btn btn-secondary btn-small"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USUÁRIOS PAGE -->
+                <div class="dashboard-page" id="usuarios">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Usuários Registrados</h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Tipo</th>
+                                    <th>Data Cadastro</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersList">
+                                <tr>
+                                    <td>Admin User</td>
+                                    <td>admin@soundpro.com.br</td>
+                                    <td><span class="status active">Admin</span></td>
+                                    <td>01/01/2026</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RELATÓRIOS PAGE -->
+                <div class="dashboard-page" id="relatorios">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Ticket Médio</h3>
+                            <div class="stat-value">R$ 2.150</div>
+                            <div class="stat-change">↑ 8% vs mês anterior</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Conversão</h3>
+                            <div class="stat-value">3.2%</div>
+                            <div class="stat-change">↑ 0.5% vs mês anterior</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Taxa de Retorno</h3>
+                            <div class="stat-value">2.1%</div>
+                            <div class="stat-change negative">↑ 0.3% vs mês anterior</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRODUTO -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Produto</h2>
+                <button class="modal-close" onclick="closeProductModal()">×</button>
+            </div>
+            <form onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque</label>
+                        <input type="number" id="productStock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="productCategory" required>
+                        <option value="">Selecione</option>
+                        <option value="AirPods Pro">AirPods Pro</option>
+                        <option value="AirPods Max">AirPods Max</option>
+                        <option value="AirPods 4">AirPods 4</option>
+                        <option value="Acessórios">Acessórios</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let token = localStorage.getItem('token');
+        let userEmail = localStorage.getItem('userEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            verificarAcesso();
+            initCharts();
+        });
+
+        function verificarAcesso() {
+            if (!token || !userEmail || userRole !== 'admin') {
+                document.getElementById('dashboardContainer').classList.remove('authenticated');
+                document.getElementById('loginPage').style.display = 'flex';
+                return;
+            }
+
+            verificarTokenNoServidor();
+        }
+
+        function verificarTokenNoServidor() {
+            fetch(`${API_URL}/auth/verify`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.valid && data.role === 'admin') {
+                    document.getElementById('dashboardContainer').classList.add('authenticated');
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('userEmail').textContent = data.email;
+                } else {
+                    logoutAdmin();
+                }
+            })
+            .catch(e => {
+                console.error('Erro:', e);
+                logoutAdmin();
+            });
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.user && data.user.role === 'admin') {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userEmail', data.user.email);
+                    localStorage.setItem('userRole', data.user.role);
+                    token = data.token;
+                    userEmail = data.user.email;
+                    userRole = data.user.role;
+
+                    document.getElementById('dashboardContainer').classList.add('authenticated');
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('userEmail').textContent = data.user.email;
+                    showNotification('Login realizado com sucesso!', 'success');
+                } else {
+                    showMessage('loginMessage', '❌ Email ou senha inválidos, ou não é admin', 'error');
+                }
+            })
+            .catch(e => showMessage('loginMessage', '❌ Erro de conexão', 'error'));
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userRole');
+            logoutAdmin();
+        }
+
+        function logoutAdmin() {
+            token = null;
+            userEmail = null;
+            userRole = null;
+            document.getElementById('dashboardContainer').classList.remove('authenticated');
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.dashboard-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            
+            document.getElementById(page).classList.add('active');
+            event.target.closest('.menu-item').classList.add('active');
+
+            const titles = {
+                'dashboard': 'Dashboard',
+                'produtos': 'Produtos',
+                'pedidos': 'Pedidos',
+                'usuarios': 'Usuários',
+                'relatorios': 'Relatórios'
+            };
+            document.getElementById('pageTitle').textContent = titles[page];
+        }
+
+        function openProductModal() {
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            showNotification('Produto salvo com sucesso!', 'success');
+            closeProductModal();
+            document.querySelector('form').reset();
+        }
+
+        function editProduct(id) {
+            showNotification('Função de edição - em breve', 'success');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Tem certeza que deseja deletar este produto?')) {
+                showNotification('Produto deletado!', 'success');
+            }
+        }
+
+        function showNotification(message, type) {
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                padding: 15px 20px;
+                border-radius: 8px;
+                border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+                z-index: 9999;
+            `;
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `message show ${type}`;
+            setTimeout(() => element.classList.remove('show'), 5000);
+        }
+
+        function initCharts() {
+            // GRÁFICO DE VENDAS
+            const ctxSales = document.getElementById('salesChart');
+            if (ctxSales) {
+                new Chart(ctxSales, {
+                    type: 'line',
+                    data: {
+                        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab', 'Dom'],
+                        datasets: [{
+                            label: 'Vendas (R$)',
+                            data: [1200, 1900, 1600, 2400, 2200, 2800, 2100],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#667eea',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: true, position: 'top' }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // GRÁFICO DE CATEGORIAS
+            const ctxCategory = document.getElementById('categoryChart');
+            if (ctxCategory) {
+                new Chart(ctxCategory, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['AirPods Pro', 'AirPods Max', 'AirPods 4', 'Acessórios'],
+                        datasets: [{
+                            data: [35, 25, 20, 20],
+                            backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#4facfe'],
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

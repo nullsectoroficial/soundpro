@@ -1,0 +1,94 @@
+# 🎯 SOUNDPRO - LOJA PROFISSIONAL DE AIRPODS
+
+## ⚡ INÍCIO RÁPIDO
+
+### 1️⃣ Instale MongoDB (SE NÃO TIVER)
+```
+Clique 2x em: instalar-mongodb.bat
+```
+
+### 2️⃣ Inicie o Servidor
+```
+Clique 2x em: instalar.bat
+Aguarde: "Servidor rodando na porta 5000"
+```
+
+### 3️⃣ Acesse a Loja
+```
+http://localhost:5000/frontend/index.html
+```
+
+---
+
+## 🔐 CREDENCIAIS DE TESTE
+
+### Usuario Admin (Acesso ao Painel)
+- Email: `admin@soundpro.com.br`
+- Senha: `Admin@123456`
+
+### Usuario Comum (Loja Normal)
+- Email: `cliente@example.com`
+- Senha: Qualquer senha que você criar
+
+---
+
+## 🎨 FUNCIONALIDADES
+
+### 📱 Frontend (Loja Principal)
+- ✅ Catálogo de AirPods
+- ✅ Registro de usuários
+- ✅ Login seguro
+- ✅ Adição ao carrinho
+- ✅ Design responsivo
+
+### 🛠️ Painel Admin (APENAS PARA ADMIN)
+- ✅ Dashboard com estatísticas
+- ✅ Gerenciar produtos (adicionar/editar/deletar)
+- ✅ Visualizar pedidos
+- ✅ Gerenciar usuários
+- ✅ Relatórios
+
+---
+
+## 🔒 SEGURANÇA
+
+- O painel admin é **OCULTO** para usuários normais
+- Apenas usuários com role `admin` podem acessar
+- Botão "Admin" só aparece após login como administrador
+- Proteção em todas as rotas da API
+
+---
+
+## 📍 LINKS IMPORTANTES
+
+| Página | URL |
+|--------|-----|
+| Loja Principal | http://localhost:5000/frontend/index.html |
+| Painel Admin | http://localhost:5000/frontend/admin.html |
+| API Produtos | http://localhost:5000/api/products |
+
+---
+
+## 🚀 PRÓXIMOS PASSOS
+
+1. Faça login com admin@soundpro.com.br
+2. Clique no botão "Admin" que aparece no topo
+3. Adicione produtos no painel
+4. Teste a compra com uma conta comum
+
+---
+
+## ❓ TROUBLESHOOTING
+
+### "Porta 5000 em uso"
+→ Feche o terminal e execute novamente
+
+### "MongoDB não conecta"
+→ Execute: instalar-mongodb.bat
+
+### "Admin não aparece"
+→ Faça login com admin@soundpro.com.br
+
+---
+
+**Sua loja está pronta! 🎉**
